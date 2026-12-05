@@ -24,8 +24,8 @@ header-includes:
 - '\renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}'
 - '\AtBeginDocument{\frenchspacing}'
 - '\setlength{\parindent}{0pt}'
-# section title: small capitals in the accent colour, a hairline to the right
-# margin, and an optional grey note at the right end
+# section title: small capitals in the accent color, a hairline to the right
+# margin, and an optional gray note at the right end
 - '\newcommand{\cvsection}[2][]{\par\vspace{13pt}\noindent{\color{accent}\bfseries\addfontfeature{LetterSpace=10}\MakeUppercase{#2}}\hspace{8pt}{\color{rulegrey}\leaders\vrule height 3.6pt depth -3pt\hskip 0pt plus 1filll}\if\relax\detokenize{#1}\relax\else\hspace{8pt}{\small\color{muted}\itshape #1}\fi\par\vspace{4pt}}'
 geometry: "left=15mm,right=15mm,top=0mm,bottom=8mm"
 papersize: a4
@@ -65,15 +65,15 @@ merge_jobs <- function(df) {
 }
 df_work <- merge_jobs(df_work)
 
-# One entry on the two-column grid every section shares: a grey left column
+# One entry on the two-column grid every section shares: a gray left column
 # (dates, project type, skill group) and the content on the right.
-#   head:    first line; right: grey italic text at its right end
+#   head:    first line; right: gray italic text at its right end
 #   lines:   what follows; bullets = TRUE puts each in its own bullet
 #   gap:     space after the entry
 tex_entry <- function(left, head, right = NA, lines = character(), bullets = TRUE, gap = "5pt") {
   if (!is.na(right) && nzchar(right))
     head <- paste0(head, "\\hspace{0pt plus 1filll}\\hspace{6pt}{\\small\\color{muted}\\itshape ", right, "}")
-  # the left cell starts its line before the colour: a colour switched on before
+  # the left cell starts its line before the color: a color switched on before
   # the first line drops the cell below the row's baseline
   out <- paste0("\\noindent\\begin{tabularx}{\\linewidth}{@{}>{\\small\\raggedright\\arraybackslash\\hyphenpenalty=10000\\leavevmode\\color{muted}}p{2.55cm}X@{}}\n",
                 left, " & ", head, "\\tabularnewline\n")
@@ -157,7 +157,7 @@ cat("\\end{tabularx}\\par\n")
 ```{r skills,results='asis',echo=FALSE}
 # items stay whole; a line may only break between two items, and the dot
 # between them disappears at the break
-# (the colour sits in its own group: its reset must stay inside the box)
+# (the color sits in its own group: its reset must stay inside the box)
 sep <- "\\discretionary{}{}{\\hbox{\\kern0.55em{\\color{accent!40}\\textbullet}\\kern0.55em}}"
 for (cat_name in unique(df_examples$Experience)) {
   rows <- df_examples[df_examples$Experience %in% cat_name, ]
