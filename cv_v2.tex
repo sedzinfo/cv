@@ -1,13 +1,11 @@
 % Options for packages loaded elsewhere
 \PassOptionsToPackage{unicode}{hyperref}
 \PassOptionsToPackage{hyphens}{url}
+%
 \documentclass[
   a4paper,
 ]{article}
-\usepackage{xcolor}
-\usepackage[left=15mm,right=15mm,top=0mm,bottom=8mm]{geometry}
 \usepackage{amsmath,amssymb}
-\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[T1]{fontenc}
@@ -38,24 +36,25 @@
 }{% if KOMA class
   \KOMAoptions{parskip=half}}
 \makeatother
+\usepackage{xcolor}
+\usepackage[left=15mm,right=15mm,top=0mm,bottom=8mm]{geometry}
 \usepackage{graphicx}
 \makeatletter
-\newsavebox\pandoc@box
-\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
-  \sbox\pandoc@box{#1}%
-  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
-  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
-  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
-  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
-  \else\usebox{\pandoc@box}%
-  \fi%
-}
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
 % Set default figure placement to htbp
+\makeatletter
 \def\fps@figure{htbp}
 \makeatother
 \setlength{\emergencystretch}{3em} % prevent overfull lines
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
 \usepackage{fontawesome,ragged2e,array,enumitem,tabularx}
 \usepackage[skins]{tcolorbox}
 \usepackage[colorlinks=true,urlcolor=linkblue]{hyperref}
@@ -71,13 +70,12 @@
 \AtBeginDocument{\frenchspacing}
 \setlength{\parindent}{0pt}
 \newcommand{\cvsection}[2][]{\par\vspace{13pt}\noindent{\color{accent}\bfseries\addfontfeature{LetterSpace=10}\MakeUppercase{#2}}\hspace{8pt}{\color{rulegrey}\leaders\vrule height 3.6pt depth -3pt\hskip 0pt plus 1filll}\if\relax\detokenize{#1}\relax\else\hspace{8pt}{\small\color{muted}\itshape #1}\fi\par\vspace{4pt}}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
-% fallback for those not using the hyperref driver hyperxmp:
-\makeatletter
-\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
-\makeatother
 \hypersetup{
   hidelinks,
   pdfcreator={LaTeX via pandoc}}
@@ -95,7 +93,7 @@
 {\large\color{white!72!accent}Psychometrician \textperiodcentered\ Quantitative Researcher}\par
 \vspace{9pt}
 {\small\hypersetup{urlcolor=white}\begin{tabularx}{\linewidth}{@{}XXX@{}}
-  \makebox[1.2em][l]{\color{white!62!accent}\faEnvelope}\href{mailto:dzacharatos@hotmail.com}{dzacharatos@hotmail.com} & \makebox[1.2em][l]{\color{white!62!accent}\faPhone}\href{tel:+306947863817}{+30 694 786 3817} & \makebox[1.2em][l]{\color{white!62!accent}\faLinkedin}\href{https://www.linkedin.com/in/dimitrios-zacharatos/}{in/dimitrios-zacharatos}\\[2pt]
+  \makebox[1.2em][l]{\color{white!62!accent}\faEnvelope}\href{mailto:dzacharatos@hotmail.com}{dzacharatos@hotmail.com} & \makebox[1.2em][l]{\color{white!62!accent}\faPhone}\href{tel:+306947863817}{+30 694 786 3817} & \makebox[1.2em][l]{\color{white!62!accent}\faLinkedin}\href{https://www.linkedin.com/in/sedzinfo/}{in/sedzinfo}\\[2pt]
   \makebox[1.2em][l]{\color{white!62!accent}\faHome}\href{https://sedzinfo.github.io/}{sedzinfo.github.io} & \makebox[1.2em][l]{\color{white!62!accent}\faGithub}\href{https://github.com/sedzinfo}{github.com/sedzinfo} & \makebox[1.2em][l]{\color{white!62!accent}\faMapMarker}Peristeri, Athens, Greece\\[2pt]
 \end{tabularx}}
 \end{tcolorbox}
