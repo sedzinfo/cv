@@ -23,11 +23,11 @@ This repository contains the source code and data for generating a professional 
 - `render_cv.bat` — Batch script to render both CVs on Windows.
 - `render_cv.ps1` — PowerShell script to render both CVs on Windows.
 - `install_cv_dependencies.ps1` — PowerShell script that installs what is missing on Windows: R, Pandoc, MiKTeX, the R packages and the Roboto font.
-- `install_cv_dependencies.sh` — Bash script that installs R, Pandoc, TeX Live and the fonts on Debian/Ubuntu.
+- `install_cv_dependencies.sh` — Bash script that installs R, the R packages, Pandoc, TeX Live and the fonts on Debian/Ubuntu.
 - `find_rscript.ps1` — Finds R for the two PowerShell scripts (not run by itself).
 
 ## Requirements
-On Windows, `./install_cv_dependencies.ps1` installs what is missing. On Debian/Ubuntu, `./install_cv_dependencies.sh` installs all but the R packages.
+`./install_cv_dependencies.ps1` (Windows) and `bash install_cv_dependencies.sh` (Debian/Ubuntu) install what is missing.
 
 - [R](https://www.r-project.org/) (with packages: `rmarkdown`, `openxlsx`, `knitr`)
 - [Pandoc](https://pandoc.org/) (usually comes with RStudio)
